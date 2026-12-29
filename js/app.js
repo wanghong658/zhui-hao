@@ -440,11 +440,11 @@
     html += '<div class="row-item"><div class="row-left"><b>起始期号</b>' +
       '<span class="row-hint">按票面第一期填，拿不准就用最新一期</span></div>' +
       '<input class="input issue" inputmode="numeric" data-role="issue" value="' + esc(a.startIssue) + '" placeholder="期号"></div>';
-    html += '<div class="row-item"><div class="row-left"><b>购买期数</b><span class="row-hint">这张票一共买了几期</span></div>' +
+    html += '<div class="row-item"><div class="row-left"><b>购买期数</b><span class="row-hint">想追多少期就填多少期</span></div>' +
       '<div class="stepper"><button data-action="step" data-k="periods" data-d="-1">−</button>' +
-      '<span>' + a.periods + '</span>' +
+      '<input class="stepper-input" data-role="periods" inputmode="numeric" value="' + a.periods + '">' +
       '<button data-action="step" data-k="periods" data-d="1">+</button></div></div>';
-    html += '<div class="hint">起始期号 ' + esc(a.startIssue || '—') + ' 起，连续 ' + a.periods +
+    html += '<div class="hint" id="periodHint">起始期号 ' + esc(a.startIssue || '—') + ' 起，连续 ' + a.periods +
       ' 期。每期开奖后自动扣减，剩余不多时会提醒你提前去投注站续上。</div>';
     html += '</div>';
 
@@ -840,7 +840,7 @@
           var delta = parseInt(el.dataset.d, 10);
           var v = addState[k] + delta;
           if (k === 'multiple') { if (v < 1) v = 1; if (v > 99) v = 99; }
-          else { if (v < 1) v = 1; if (v > 20) v = 20; }
+          else { if (v < 1) v = 1; if (v > 9999) v = 9999; }
           addState[k] = v;
           var keeper = document.activeElement;
           renderAddSheet();
@@ -1051,6 +1051,16 @@
       if (role === 'issue') {
         addState.startIssue = e.target.value.replace(/[^0-9]/g, '');
         e.target.value = addState.startIssue;
+      } else if (role === 'periods') {
+        var pv = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10);
+        if (isNaN(pv) || pv < 1) pv = 1;
+        if (pv > 9999) pv = 9999;
+        addState.periods = pv;
+        var ph = $('#periodHint');
+        if (ph) {
+          ph.innerHTML = '起始期号 ' + esc(addState.startIssue || '—') + ' 起，连续 ' + pv +
+            ' 期。每期开奖后自动扣减，剩余不多时会提醒你提前去投注站续上。';
+        }
       } else if (role === 'name') {
         addState.name = e.target.value;
       } else if (role === 'keyword') {
@@ -1058,6 +1068,13 @@
         renderDrawsSheet();
         var inp = $('#sheetBody [data-role="keyword"]');
         if (inp) { inp.value = e.target.value; inp.focus(); }
+      }
+    });
+
+    /* 期数输入框失焦时回填规范化后的数值 */
+    document.addEventListener('change', function (e) {
+      if (e.target.dataset && e.target.dataset.role === 'periods') {
+        e.target.value = addState.periods;
       }
     });
 
