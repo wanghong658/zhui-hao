@@ -228,6 +228,34 @@ ok(!!Store && typeof Store.decorate === 'function', 'store.js 未正确挂到 wi
   const noneRep = remind.buildReport({ email: 'x@qq.com', tickets: [] }, 'ssq', all.ssq.list);
   eq(noneRep, null, '没有追号时不应生成邮件');
 
+  console.log('[11] 长期守号：期数可以随便设（1 ~ 9999）');
+  const longTicket = Store.saveTicket({
+    name: '长期守号测试', game: 'ssq', main: dS.main, sub: dS.sub,
+    multiple: 1, startIssue: all.ssq.list[3].issue, periods: 200
+  });
+  const lv = Store.decorate(longTicket, all.ssq.list);
+  eq(lv.periods, 200, '200 期应原样保存，不被截断');
+  eq(lv.remaining, 196, '已开 4 期后应剩 196 期');
+  eq(lv.checkedCount, 4, '已开期数应为 4');
+  ok(lv.pct > 0 && lv.pct < 5, '进度百分比应很小：' + lv.pct);
+  Store.deleteTicket(longTicket.id);
+
+  const longDlt = Store.saveTicket({
+    name: '大乐透长期', game: 'dlt', main: dD.main, sub: dD.sub,
+    additional: true, multiple: 1, startIssue: all.dlt.list[5].issue, periods: 500
+  });
+  const ld = Store.decorate(longDlt, all.dlt.list);
+  eq(ld.periods, 500, '大乐透 500 期也应原样保存');
+  ok(ld.remaining > 400, '大乐透剩余期数应按日历算：' + ld.remaining);
+  Store.deleteTicket(longDlt.id);
+
+  const repLong = remind.buildReport({ email: 'x@qq.com', tickets: [
+    { id: 'c', game: 'ssq', name: '长期', main: dS.main, sub: dS.sub, multiple: 1,
+      startIssue: all.ssq.list[3].issue, periods: 200 }
+  ] }, 'ssq', all.ssq.list);
+  ok(!!repLong && repLong.renew === false, '剩 196 期时不应催续投');
+  ok(repLong.text.indexOf('200') > -1, '邮件正文应体现总期数 200');
+
   console.log(`\n=== 网页版冒烟测试：通过 ${pass} / 失败 ${fail} ===`);
   if (fail) process.exit(1);
 })().catch(e => { console.error('运行异常', e); process.exit(1); });
