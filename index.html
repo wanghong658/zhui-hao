@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="追号对奖">
+<title>追号对奖</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>我的追号</h1>
+      <p id="sourceText" class="sub">正在同步开奖…</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="ghost" data-action="open-draws">查奖</button>
+      <button class="ghost" data-action="open-settings">设置</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="latestCard" class="latest"></section>
+
+  <div class="section-head">
+    <h2>追号清单</h2>
+    <button class="link" data-action="open-add">+ 添加</button>
+  </div>
+
+  <div id="ticketList" class="ticket-list"></div>
+
+  <button class="fab" data-action="open-add">+ 添加一注追号</button>
+
+</div>
+
+<!-- 通用弹层 -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-head">
+    <button class="sheet-back" data-action="close-sheet">‹ 返回</button>
+    <h2 id="sheetTitle">标题</h2>
+    <span class="sheet-holder"></span>
+  </div>
+  <div id="sheetBody" class="sheet-body"></div>
+  <div id="sheetFoot" class="sheet-foot" hidden></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/lottery.js?v=5"></script>
+<script src="js/api.js?v=5"></script>
+<script src="js/store.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>
