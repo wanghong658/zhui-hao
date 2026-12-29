@@ -483,6 +483,22 @@ input { font-family: inherit; }
 .stepper button:active { background: #2C3550; }
 .stepper span { min-width: 38px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
+.stepper input.stepper-input {
+  width: 62px;
+  height: 30px;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+}
+
 .input {
   height: 36px;
   background: var(--card2);
