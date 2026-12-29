@@ -353,8 +353,12 @@
     if (!p || !(count > 0)) return [];
     var out = [];
     var cur = new Date(p.y, p.m - 1, p.d);
+    // 每周开奖天数越多，需要的自然日越少；这里按每周期数反推需要的自然日上限，
+    // 保证「买 200 期甚至 9999 期」也能一路算到最后一个开奖日（原来固定 400 天会截断）
+    var perWeek = (g.weekdays && g.weekdays.length) || 3;
+    var maxDays = Math.ceil(count / perWeek) * 7 + 14;
     var guard = 0;
-    while (out.length < count && guard < 400) {
+    while (out.length < count && guard < maxDays) {
       if (g.weekdays.indexOf(cur.getDay()) > -1) out.push(fmtDate(cur));
       cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
       guard++;
@@ -448,6 +452,7 @@
       return {
         records: [], checkedCount: 0, cost: 0, win: 0, profit: 0, winCount: 0,
         winRate: 0, bestLevel: 0, bestLevelName: '未中奖', remaining: 0,
+        total: (ticket.periods > 0 ? ticket.periods : 1),
         endDate: '', expired: false, latest: null, startDate: ''
       };
     }
@@ -502,6 +507,7 @@
       bestLevel: bestLevel,
       bestLevelName: LEVEL_NAMES[bestLevel],
       remaining: plan ? plan.remaining : 0,
+      total: periods,
       endDate: plan ? plan.endDate : '',
       expired: plan ? plan.expired : false,
       startDate: startDate,
