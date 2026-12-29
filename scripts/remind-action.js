@@ -71,7 +71,7 @@ async function main() {
       const old = readJSON(file, null);
       const oldIssue = old && old.list && old.list[0] ? old.list[0].issue : '';
       if (!oldIssue || String(old.list[0].issue) !== String(list[0].issue) || old.list.length !== list.length) {
-        writeJSON(file, { ok: true, game, list, fetchedAt: new Date().toISOString(), source: '中国福彩/体彩官方发布' });
+        writeJSON(file, { ok: true, game, list, fetchedAt: new Date().toISOString(), source: list.source === '500' ? '500.com 历史开奖（官方接口对境外 IP 受限时的备用通道）' : '中国福彩/体彩官方发布' });
         snapshotChanged = true;
       }
       log(`✓ ${game} 最新 ${list[0].issue}（${list[0].date}）号码 ${list[0].main.join(' ')} + ${list[0].sub.join(' ')}`);
