@@ -1,0 +1,15 @@
+{
+  "name": "lottery-track",
+  "version": "1.1.0",
+  "private": true,
+  "description": "追号对奖 - 守号自动对奖、剩余期数提醒、开奖邮件通知（PWA 网页版）",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js",
+    "remind": "node test/remind-dry.js",
+    "mail-test": "node test/mail-test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
